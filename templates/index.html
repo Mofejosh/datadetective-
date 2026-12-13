@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Detective</title>
+
+    <style>
+        /* GENERAL PAGE STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* TOP SECTION OF THE PAGE */
+        header {
+            background-color: #0f172a;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        header h1 {
+            font-size: 27px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        /* THE MAIN CONTENT */
+        main {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        /* WELCOME SECTION */
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        /* WHITE CONTENT CARDS */
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        /* CSV FILE UPLOAD SECTION */
+        .upload-area {
+            background-color: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .upload-area p {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            max-width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+        }
+
+        /* MAIN ACTION BUTTON */
+        button {
+            display: block;
+            margin: 0 auto;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* INVESTIGATION FEATURE CARDS */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .feature {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 20px;
+        }
+
+        .feature h4 {
+            color: #1d4ed8;
+            margin-bottom: 7px;
+        }
+
+        .feature p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* BOTTOM SECTION OF THE PAGE */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* ADJUST THE LAYOUT FOR SMALLER SCREENS */
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                margin-top: 25px;
+                padding: 0 15px;
+            }
+
+            .welcome h2 {
+                font-size: 24px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP SECTION OF THE PAGE -->
+    <header>
+        <h1>Data Detective</h1>
+        <p>DATA QUALITY INVESTIGATION</p>
+    </header>
+
+    <!-- THE MAIN CONTENT -->
+    <main>
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+            <h2>Welcome, Investigator.</h2>
+            <p>
+                Explore your dataset, identify inconsistencies
+                and uncover hidden data quality issues.
+            </p>
+        </section>
+
+        <!-- CSV FILE UPLOAD SECTION -->
+        <section class="card">
+            <h3>Start a New Investigation</h3>
+
+            <p>
+                Upload a CSV dataset to begin your data quality analysis.
+            </p>
+
+            <!-- THIS ALLOWS USERS TO UPLOAD THEIR CSV FILE -->
+            <form class="upload-area"
+                  action="/analyze"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <p>Select the CSV file you want to investigate.</p>
+
+                <input
+                    type="file"
+                    name="csv_file"
+                    accept=".csv"
+                    required
+                >
+
+                <button type="submit">Investigate Data</button>
+            </form>
+        </section>
+
+        <!-- INVESTIGATION FEATURES -->
+        <section class="card">
+            <h3>Investigation Tools</h3>
+
+            <p>Data Detective will examine your dataset for:</p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <h4>Missing Values</h4>
+                    <p>Identify empty or incomplete data entries.</p>
+                </div>
+
+                <div class="feature">
+                    <h4>Duplicate Records</h4>
+                    <p>Find repeated rows in your dataset.</p>
+                </div>
+
+                <div class="feature">
+                    <h4>Date Validation</h4>
+                    <p>Detect invalid or inconsistent dates.</p>
+                </div>
+
+                <div class="feature">
+                    <h4>Numerical Analysis</h4>
+                    <p>Identify unusual or invalid numerical values.</p>
+                </div>
+
+                <div class="feature">
+                    <h4>Text Consistency</h4>
+                    <p>Find inconsistent company, industry and country names.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- THE BOTTOM SECTION -->
+    <footer>
+        <p>Data Detective | A Data Quality Investigation Tool</p>
+    </footer>
+
+</body>
+</html>
